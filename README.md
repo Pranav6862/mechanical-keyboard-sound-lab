@@ -1,72 +1,115 @@
-# React + TypeScript + Vite
+<div align="center">
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+# Sound Lab
 
-Currently, two official plugins are available:
+**Mechanical keyboard sounds — in your browser, and on your whole computer.**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Free · Open source (MIT) · No account · Nothing collected
 
-## React Compiler
+[Open the web app](https://pranav6862.github.io/mechanical-keyboard-sound-lab/) &nbsp;·&nbsp; [Download the desktop app](../../releases/latest) &nbsp;·&nbsp; [User guide](docs/USER-GUIDE.md) &nbsp;·&nbsp; [Privacy](PRIVACY.md)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+</div>
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## What it is
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+Sound Lab turns your typing into gentle, realistic mechanical keyboard
+sound. Twenty-six original presets across six feels — **Soft, Linear,
+Tactile, Clicky, Thocky, Silent** — plus ambience, a reactive keyboard,
+and support for bringing your own sound.
+
+| | Where the sound works | Setup |
+|---|---|---|
+| **Web app** | while typing on the Sound Lab page | none — just visit |
+| **Desktop app** | **every app and website on the computer** | install once, allow one permission |
+
+## 🌐 Use it on the web
+
+1. Open **[sound lab](https://pranav6862.github.io/mechanical-keyboard-sound-lab/)**.
+2. Click **Click to start** and allow sound.
+3. Pick a feel — try **Cocoa Rain**, a deep rainy gasket thock — and type.
+
+Upload your own key sound (up to 5 MB / 5 s) if you like: it is processed
+in your browser and never leaves your device.
+
+## 💻 Use it everywhere (desktop app)
+
+The companion app listens at the operating-system level and plays your
+chosen feel **while you type anywhere** — editor, browser, chat, games.
+
+1. **Download** an installer for Mac, Windows or Linux from
+   [**Releases**](../../releases/latest).
+2. **Install** it — about a minute.
+3. **Open it** and pick a sound, set the volume.
+4. **Allow once** — macOS asks for *Input Monitoring*; approve and restart
+   the app. Windows needs no permission.
+5. **Type anywhere.** Press and release both sound; held keys stay quiet.
+6. **Quit the app** any time — listening stops completely.
+
+> [!NOTE]
+> The macOS permission is **listen-only**. Sound Lab can never change,
+> insert or block a single keystroke — that would require the separate
+> Accessibility permission, which the app does not request. Revoke it any
+> time in System Settings → Privacy & Security → Input Monitoring.
+
+> [!IMPORTANT]
+> Early installers are not code-signed yet. macOS: right-click the app →
+> **Open** (or System Settings → Privacy & Security → Open Anyway).
+> Windows: **More info → Run anyway** on the SmartScreen note. These
+> prompts disappear once releases are signed.
+
+## 🔒 Privacy, plainly
+
+> [!NOTE]
+> Keys are read in memory and forgotten instantly — **no logs, no
+> history, no analytics**. The desktop engine has no network capability;
+> nothing can be sent because there is nothing that sends. The site is
+> static files; your settings stay in your own browser. Full policy:
+> [`PRIVACY.md`](PRIVACY.md).
+
+Performance is event-driven: ~0% CPU until a key is pressed, and quitting
+the app removes the listener entirely.
+
+## 🥁 The collection
+
+Original preset names describing acoustic styles — **Cedar Thock**,
+**Hinoki Silk**, **Alabaster Quiet**, **Rain on Wood**, **Cocoa Rain**,
+**Velvet Press**, **Brass Clack** and more. Every bundled recording is
+**CC0 (public domain)**; full credits in
+[`public/sounds/CREDITS.md`](public/sounds/CREDITS.md). Names are
+original: they describe a feel, not a specific commercial product.
+
+## 🛠 Build from source
+
+**Website** (React + TypeScript + Vite):
+
+```sh
+npm install
+npm run dev      # local development
+npm run build    # production build in dist/
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+**Desktop app** (Tauri 2 + Rust — needs [rustup](https://rustup.rs)):
 
-## Optional support link
+```sh
+cd desktop
+npm install
+npm run icon
+npm run build    # installers in src-tauri/target/release/bundle/
+```
 
-The “Buy me a coffee” option sits beside the theme controls. It is non-clickable until an HTTPS support-page URL is configured. To enable it locally, copy `.env.example` to `.env.local`, set `VITE_SUPPORT_URL` to your public support-page URL, and restart the Vite server. For a deployed site, set the same environment variable in the hosting provider and rebuild/redeploy. Vite embeds this value in the public website: it must be a public URL, never a secret or API key. An empty, malformed, or non-HTTPS value leaves the action non-clickable.
+Architecture, platform-permission research and the release checklist:
+[`docs/DESKTOP-ROADMAP.md`](docs/DESKTOP-ROADMAP.md).
 
+## ☕ Support
 
-## Sound Lab app — sounds in every app and website
+The “Buy me a coffee” option sits beside the theme controls on the site.
+It stays non-clickable until a public HTTPS support URL is configured via
+`VITE_SUPPORT_URL` (see `.env.example`) — never put secrets there.
 
-**Download:** [Releases](../../releases/latest) — installers for Mac
-(Apple Silicon & Intel), Windows and Linux are attached automatically to
-every release (see `docs/DESKTOP-ROADMAP.md`).
+## 📄 License
 
-The Sound Lab desktop app plays your chosen feel **system-wide** — while
-you type in any app, any website, anywhere. Free, open source, private by
-architecture (keys are handled in memory only, never logged or sent).
-
-- Source: [`desktop/`](desktop/) · Research & roadmap: [`docs/DESKTOP-ROADMAP.md`](docs/DESKTOP-ROADMAP.md)
-- Install, permissions (macOS/Windows), privacy and troubleshooting: [`docs/USER-GUIDE.md`](docs/USER-GUIDE.md)
-- Privacy policy: [`PRIVACY.md`](PRIVACY.md)
-
-## Sound Lab Desktop (system-wide)
-
-A companion desktop app (see `sound-lab-desktop` in the workspace) plays the same
-Sound Lab packs **system-wide** — in every app and website, while you type
-anywhere. Free, local, private: keys are processed in memory only, never logged
-or sent. macOS grants it Input Monitoring on first run; Windows may show a
-SmartScreen note for unsigned builds.
-
-## New in the collection
-
-- **Cocoa Rain** — a gasket-style rainy thock (deep, cushioned, clay-soft),
-  built from CC0 Gateron Black takes. Original name; inspired by an acoustic
-  style, not a copy of any commercial pack.
-
-## Search engine visibility
-
-`robots.txt`, `sitemap.xml`, canonical URL, Open Graph/Twitter cards with
-`og-image.jpg`, and JSON-LD structured data are included. After deploying,
-submit the sitemap in Google Search Console and index the site with
-`site:` searches to speed up discovery.
+Code: [MIT](LICENSE). Audio: CC0 with credited sources. Desktop plan
+follows least privilege: listen-only, in-memory, no network, no
+unnecessary permissions.

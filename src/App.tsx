@@ -570,6 +570,34 @@ export default function App() {
 
         <div className="rule" />
 
+        {/* 05 — Everywhere */}
+        <section className="fade-up" data-desktop-hide>
+          <div className="smallcaps opacity-45">05 — Everywhere</div>
+          <PixelHeading text="Sound, on your whole computer" className="serif text-2xl font-medium mt-1" />
+          <p className="text-sm opacity-55 mt-2 max-w-md leading-relaxed">A page in a browser can only hear keys while it is focused — a rule that keeps you safe, and one we respect. The free Sound Lab app carries the same feels to every app and website on your machine.</p>
+          <ol className="everywhere-steps mt-5">
+            <li>
+              <span className="everywhere-num" aria-hidden="true">1</span>
+              <div><strong className="font-semibold">Download</strong><span className="opacity-55"> — installers for Mac, Windows and Linux on the Releases page.</span></div>
+            </li>
+            <li>
+              <span className="everywhere-num" aria-hidden="true">2</span>
+              <div><strong className="font-semibold">Allow once</strong><span className="opacity-55"> — your system asks before any app may listen to keys. Approve, restart the app, done.</span></div>
+            </li>
+            <li>
+              <span className="everywhere-num" aria-hidden="true">3</span>
+              <div><strong className="font-semibold">Type anywhere</strong><span className="opacity-55"> — pick a feel; it plays in every window until you quit the app.</span></div>
+            </li>
+          </ol>
+          <div className="flex flex-wrap items-center gap-3 mt-5">
+            <a className="press pill-dark px-5 py-2.5 text-xs font-semibold" href="https://github.com/Pranav6862/mechanical-keyboard-sound-lab/releases/latest" target="_blank" rel="noopener noreferrer">Get the desktop app <span aria-hidden="true">↗</span></a>
+            <a className="press pill-soft px-5 py-2.5 text-xs font-semibold" href="https://github.com/Pranav6862/mechanical-keyboard-sound-lab/blob/main/docs/USER-GUIDE.md" target="_blank" rel="noopener noreferrer">Read the guide</a>
+          </div>
+          <p className="text-xs opacity-45 mt-4 max-w-md leading-relaxed">Keys are read in memory and forgotten instantly — never logged, stored or sent. The app has no network access, and its full source is public.</p>
+        </section>
+
+        <div className="rule" />
+
 
       </main>
 

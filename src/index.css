@@ -241,3 +241,9 @@ input[type=range]::-moz-range-thumb{ width:20px;height:20px;border-radius:50%;ba
 .welcome-audio-note{margin-top:16px;font-size:11px;line-height:1.5;opacity:.48}
 
 body.desktop [data-desktop-hide]{display:none!important}
+
+/* 05 — Everywhere */
+.everywhere-steps{list-style:none;margin:0;padding:0;max-width:520px;display:flex;flex-direction:column;gap:10px;counter-reset:none}
+.everywhere-steps li{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;background:var(--card,rgba(255,255,255,.5));border:1px solid var(--hairline,rgba(25,27,26,.08));border-radius:20px;font-size:13px;line-height:1.5}
+.everywhere-num{flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--accent,#8BA99B);color:#F4F4F2;font-size:12px;font-weight:700;margin-top:1px}
+@media (max-width:420px){.everywhere-steps li{padding:12px 13px;font-size:12.5px}}
