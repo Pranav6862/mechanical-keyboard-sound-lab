@@ -538,7 +538,7 @@ export default function App() {
           {collectionLimit < shown.length && <button type="button" onClick={() => setCollectionLimit(n => n + 6)} className="press pill-soft collection-more">Show more</button>}
         </section>
 
-        <div className="rule" />
+        <div className="rule" data-desktop-hide />
 
         {/* 04 — Your sound */}
         <section className="fade-up" data-desktop-hide>
@@ -568,7 +568,7 @@ export default function App() {
           )}
         </section>
 
-        <div className="rule" />
+        <div className="rule" data-desktop-hide />
 
         {/* 05 — Everywhere */}
         <section className="fade-up" data-desktop-hide>
@@ -596,7 +596,7 @@ export default function App() {
           <p className="text-xs opacity-45 mt-4 max-w-md leading-relaxed">Keys are read in memory and forgotten instantly — never logged, stored or sent. The app has no network access, and its full source is public.</p>
         </section>
 
-        <div className="rule" />
+        <div className="rule" data-desktop-hide />
 
 
       </main>
