@@ -8,7 +8,8 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 tauri = { version = "2", features = [] }
-rdev = "0.5"
+# maintained fork of rdev (original is unmaintained; fork fixes macOS 14+ and Windows hook issues)
+rdev = { git = "https://github.com/rustdesk-org/rdev" }
 rodio = "0.19"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
