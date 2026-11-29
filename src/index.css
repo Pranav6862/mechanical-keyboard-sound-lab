@@ -239,3 +239,5 @@ input[type=range]::-moz-range-thumb{ width:20px;height:20px;border-radius:50%;ba
 .welcome-start{margin-top:30px;padding:14px 20px;border:0;border-radius:14px;background:var(--ink);color:var(--paper);font-size:12px;font-weight:700;box-shadow:0 12px 26px -16px rgba(0,0,0,.45)}.welcome-start span{margin-left:15px;opacity:.65}.welcome-start:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 
 .welcome-audio-note{margin-top:16px;font-size:11px;line-height:1.5;opacity:.48}
+
+body.desktop [data-desktop-hide]{display:none!important}

@@ -15,6 +15,7 @@ export interface SoundProfile {
   desc: string;
   safe: boolean;
   inspired?: boolean;
+  bank?: string;
   voice?: 'creamy' | 'thock' | 'clack' | 'click' | 'low';
 }
 
@@ -41,6 +42,7 @@ export const SOUNDS: SoundProfile[] = [
   { id: 'velour-strike', name: 'Velour Strike', feel: 'Creamy', feelKey: 'linear', baseFreq: 265, decay: .085, filterFreq: 2200, click: .25, thock: .66, upFreq: 760, color: '#C5B9CF', desc: 'A smooth, dense press with a clean release.', safe: true, inspired: true, voice: 'creamy' },
   { id: 'deep-cushion', name: 'Deep Cushion', feel: 'Creamy / thocky', feelKey: 'thocky', baseFreq: 165, decay: .13, filterFreq: 1500, click: .16, thock: .95, upFreq: 490, color: '#9DAEAA', desc: 'A fuller, deeper landing with a soft tail.', safe: true, inspired: true, voice: 'thock' },
   // Safe & fine — gentle, warm, never harsh
+  { id: 'cocoa-rain', name: 'Cocoa Rain', feel: 'Creamy / rainy', feelKey: 'thocky', baseFreq: 175, decay: .12, filterFreq: 1450, click: .18, thock: .92, upFreq: 500, color: '#8FA8B8', desc: 'Gasket-style rainy thock — deep, cushioned, clay-soft.', safe: true, voice: 'thock', bank: 'rainy' },
   { id: 'cedar', name: 'Cedar Thock', feel: 'Thocky', feelKey: 'thocky', baseFreq: 180, decay: 0.11, filterFreq: 1400, click: 0.25, thock: 0.9, upFreq: 520, color: '#8BA99B', desc: 'Warm wood body, soft landing.', safe: true },
   { id: 'hinoki', name: 'Hinoki Silk', feel: 'Linear', feelKey: 'linear', baseFreq: 240, decay: 0.09, filterFreq: 2200, click: 0.15, thock: 0.6, upFreq: 640, color: '#C9A86A', desc: 'Silky travel, clean return.', safe: true },
   { id: 'alabaster', name: 'Alabaster Quiet', feel: 'Silent', feelKey: 'silent', baseFreq: 150, decay: 0.13, filterFreq: 900, click: 0.05, thock: 0.75, upFreq: 420, color: '#B9BDB8', desc: 'Muted and calm.', safe: true },

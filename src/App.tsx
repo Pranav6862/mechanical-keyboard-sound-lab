@@ -2,8 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { engine } from './audio/keySoundEngine';
 import { mediaSound } from './audio/mediaSound';
 import { checkCustomFile } from './audio/customUpload';
-import { prefetchSamples } from './audio/sampleBank';
+import { prefetchSamples, bankFor } from './audio/sampleBank';
 import { createBridge } from './input/keyboardBridge';
+
+const isDesktop = typeof window !== 'undefined' && !!(window as { __TAURI_INTERNALS__?: unknown }).__TAURI_INTERNALS__;
+const invokeNative = (command: string, args?: Record<string, unknown>): void => {
+  const tauri = (window as { __TAURI__?: { core?: { invoke?: (c: string, a?: Record<string, unknown>) => Promise<unknown> } } }).__TAURI__;
+  try { void tauri?.core?.invoke?.(command, args)?.catch?.(() => { }); } catch { /* desktop bridge unavailable */ }
+};
 import { SOUNDS, FEELS, roleForCode, type FeelKey, type SoundProfile } from './data/profiles';
 import Dial from './components/Dial';
 import KeyboardVisualizer from './components/KeyboardVisualizer';
@@ -105,6 +111,11 @@ export default function App() {
   useEffect(() => { save('sl.feel', feel); }, [feel]);
   useEffect(() => { save('sl.volume', volume); save('sl.thock', thock); save('sl.pitch', pitch); save('sl.reverb', reverb); save('sl.safe', safe); }, [volume, thock, pitch, reverb, safe]);
   useEffect(() => { engine.setParams({ volume, thock, pitch, reverb, safe }); }, [volume, thock, pitch, reverb, safe]);
+  useEffect(() => {
+    if (!isDesktop || !started) return;
+    invokeNative('set_settings', { volume, sound: bankFor(sound) });
+  }, [isDesktop, started, volume, sound]);
+  useEffect(() => { if (isDesktop) document.body.classList.add('desktop'); }, []);
   useEffect(() => { if (volume > 0) { lastAudibleVolume.current = volume; save('sl.lastAudibleVolume', volume); } }, [volume]);
   useEffect(() => { dialDetent.current = Math.round(volume * 20); }, [volume]);
   useEffect(() => { const t = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(t); }, []);
@@ -141,8 +152,8 @@ export default function App() {
     bridge.start(({ code, role, down }) => {
       // Schedule audio first; visual updates and typing statistics follow it.
       const ready = engine.unlocked;
-      if (listening && ready) down ? engine.playDown(role) : engine.playUp(role);
-      else if (listening && down) void unlock().then(ok => { if (ok) engine.playDown(role); });
+      if (listening && ready && !isDesktop) down ? engine.playDown(role) : engine.playUp(role);
+      else if (listening && down && !isDesktop) void unlock().then(ok => { if (ok) engine.playDown(role); });
       setActiveKeys(prev => { const n = new Set(prev); down ? n.add(code) : n.delete(code); return n; });
       if (!listening || !ready) return;
       if (down) {
@@ -236,14 +247,14 @@ export default function App() {
 
   const pressVisualKey = (code: string) => {
     const role = roleForCode(code);
-    if (engine.unlocked) engine.playDown(role);
-    else void unlock().then(ready => { if (ready) engine.playDown(role); });
+    if (!isDesktop && engine.unlocked) engine.playDown(role);
+    else void unlock().then(ready => { if (ready && !isDesktop) engine.playDown(role); });
     setActiveKeys(prev => new Set(prev).add(code));
     setPulse(p => p + 1);
   };
   const releaseVisualKey = (code: string) => {
     setActiveKeys(prev => { const n = new Set(prev); n.delete(code); return n; });
-    if (engine.unlocked) engine.playUp(roleForCode(code));
+    if (!isDesktop && engine.unlocked) engine.playUp(roleForCode(code));
   };
 
   const setDialVolume = (next: number) => {
@@ -303,6 +314,14 @@ export default function App() {
   };
 
   const preview = async (id: string) => {
+    if (isDesktop) {
+      const target = SOUNDS.find(x => x.id === id);
+      if (target) invokeNative('preview_sound', { sound: bankFor(target) });
+      setPreviewing(id);
+      if (previewTimeout.current !== null) window.clearTimeout(previewTimeout.current);
+      previewTimeout.current = window.setTimeout(() => setPreviewing(null), 900);
+      return;
+    }
     stopPreview();
     const generation = previewGeneration.current;
     const s = SOUNDS.find(x => x.id === id);
@@ -522,7 +541,7 @@ export default function App() {
         <div className="rule" />
 
         {/* 04 — Your sound */}
-        <section className="fade-up">
+        <section className="fade-up" data-desktop-hide>
           <div className="smallcaps opacity-45">04 — Your sound</div>
           <PixelHeading text="Bring your own" className="serif text-2xl font-medium mt-1" />
           <p className="text-sm opacity-55 mt-2 max-w-md leading-relaxed">Choose a short audio clip for your keystrokes. No sign-up; your file stays on your device.</p>
@@ -556,7 +575,7 @@ export default function App() {
 
       <footer className="max-w-5xl mx-auto px-5 sm:px-8 mt-14">
         <div className="rule mb-4" />
-        <details className="sound-help" id="sound-help" ref={soundHelpRef}>
+        <details className="sound-help" id="sound-help" ref={soundHelpRef} data-desktop-hide>
           <summary>Sound help <span aria-hidden="true">⌄</span></summary>
           <div className="sound-help-content">
             <p>If sound isn’t playing, test it or try the alternate audio mode.</p>

@@ -1,15 +1,17 @@
 import type { Role, SoundProfile } from '../data/profiles';
 
-type Bank = 'smooth' | 'tactile' | 'deep' | 'crisp';
+type Bank = 'smooth' | 'tactile' | 'deep' | 'crisp' | 'rainy';
 const base = import.meta.env.BASE_URL ?? '/';
 export const DIAL_SAMPLE_PATH = `${base}sounds/dial/detent.wav`;
 const assets: Record<Bank, { down: number[]; up: number[] }> = {
   smooth: { down: [1,2,3,4,5,6], up: [1,2,3,4] },
   tactile: { down: [1,2,4,11,14,17], up: [1,4,10,11] },
   deep: { down: [1,3,4,6], up: [1,3,4,6] },
+  rainy: { down: [1,2,3,4], up: [1,2,3] },
   crisp: { down: [1,2,3], up: [1,4,7] },
 };
 export function bankFor(p: SoundProfile): Bank {
+  if (p.bank === 'rainy') return 'rainy';
   if (p.voice === 'thock' || p.feelKey === 'thocky') return 'deep';
   if (p.feelKey === 'clicky') return 'crisp';
   if (p.voice === 'clack' || p.voice === 'click' || p.feelKey === 'tactile') return 'tactile';

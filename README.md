@@ -35,6 +35,24 @@ See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rule
 
 The “Buy me a coffee” option sits beside the theme controls. It is non-clickable until an HTTPS support-page URL is configured. To enable it locally, copy `.env.example` to `.env.local`, set `VITE_SUPPORT_URL` to your public support-page URL, and restart the Vite server. For a deployed site, set the same environment variable in the hosting provider and rebuild/redeploy. Vite embeds this value in the public website: it must be a public URL, never a secret or API key. An empty, malformed, or non-HTTPS value leaves the action non-clickable.
 
-## Publishing to GitHub Pages
 
-Every push to `main` builds and publishes the site to GitHub Pages automatically (`.github/workflows/pages-deploy.yml`). Asset paths resolve through `import.meta.env.BASE_URL`, so the app works locally (`/`) and on Pages (`/mechanical-keyboard-sound-lab/`). After the first successful run the site is live at `https://pranav6862.github.io/mechanical-keyboard-sound-lab/`.
+## Sound Lab Desktop (system-wide)
+
+A companion desktop app (see `sound-lab-desktop` in the workspace) plays the same
+Sound Lab packs **system-wide** — in every app and website, while you type
+anywhere. Free, local, private: keys are processed in memory only, never logged
+or sent. macOS grants it Input Monitoring on first run; Windows may show a
+SmartScreen note for unsigned builds.
+
+## New in the collection
+
+- **Cocoa Rain** — a gasket-style rainy thock (deep, cushioned, clay-soft),
+  built from CC0 Gateron Black takes. Original name; inspired by an acoustic
+  style, not a copy of any commercial pack.
+
+## Search engine visibility
+
+`robots.txt`, `sitemap.xml`, canonical URL, Open Graph/Twitter cards with
+`og-image.jpg`, and JSON-LD structured data are included. After deploying,
+submit the sitemap in Google Search Console and index the site with
+`site:` searches to speed up discovery.

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pranav6862.github.io/mechanical-keyboard-sound-lab/sitemap.xml
