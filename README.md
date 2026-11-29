@@ -36,6 +36,11 @@ See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rule
 The “Buy me a coffee” option sits beside the theme controls. It is non-clickable until an HTTPS support-page URL is configured. To enable it locally, copy `.env.example` to `.env.local`, set `VITE_SUPPORT_URL` to your public support-page URL, and restart the Vite server. For a deployed site, set the same environment variable in the hosting provider and rebuild/redeploy. Vite embeds this value in the public website: it must be a public URL, never a secret or API key. An empty, malformed, or non-HTTPS value leaves the action non-clickable.
 
 
+## Using it system-wide
+
+Type with Sound Lab sounds in **every app and website** on your computer:
+grab a ready sound pack from [`packs/`](packs/) and load it into [Mechvibes](https://mechvibes.com), or build the dedicated Sound Lab Desktop app ([`desktop/`](desktop/)). Full install, permissions, privacy and troubleshooting guide: [`docs/USER-GUIDE.md`](docs/USER-GUIDE.md).
+
 ## Sound Lab Desktop (system-wide)
 
 A companion desktop app (see `sound-lab-desktop` in the workspace) plays the same
