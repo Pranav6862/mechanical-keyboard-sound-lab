@@ -1,0 +1,9 @@
+{
+  "name": "Sound Lab",
+  "short_name": "Sound Lab",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#EDEDEB",
+  "theme_color": "#191B1A",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
