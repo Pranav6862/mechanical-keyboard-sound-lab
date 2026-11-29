@@ -38,6 +38,10 @@ The “Buy me a coffee” option sits beside the theme controls. It is non-click
 
 ## Sound Lab app — sounds in every app and website
 
+**Download:** [Releases](../../releases/latest) — installers for Mac
+(Apple Silicon & Intel), Windows and Linux are attached automatically to
+every release (see `docs/DESKTOP-ROADMAP.md`).
+
 The Sound Lab desktop app plays your chosen feel **system-wide** — while
 you type in any app, any website, anywhere. Free, open source, private by
 architecture (keys are handled in memory only, never logged or sent).
