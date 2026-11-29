@@ -44,10 +44,8 @@ jobs:
 
       - name: Build desktop app
         working-directory: desktop
-        run: |
-          npm install
-          npm run icon -- --ios false 2>/dev/null || npm run icon
-          npx tauri build ${{ matrix.args }}
+        shell: bash
+        run: bash build.sh ${{ matrix.args }}
 
       - name: Attach installers to the GitHub Release
         uses: softprops/action-gh-release@v2
