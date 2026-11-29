@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sound Lab</title>
+<style>
+  :root{
+    --bg:#EDEDEB; --card:#F4F4F2; --card2:#E8E8E6; --ink:#191B1A;
+    --hair:rgba(25,27,26,.09); --accent:#8BA99B; --dim:rgba(25,27,26,.55);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+  .panel{width:100%;max-width:420px}
+  header{margin-bottom:18px}
+  h1{font-family:Georgia,serif;font-weight:500;font-size:24px;letter-spacing:-.01em}
+  .tag{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--dim);margin-top:2px}
+  .status{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;background:var(--card);border:1px solid var(--hair);border-radius:999px;padding:6px 12px;margin-top:12px}
+  .status i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .status.off i{background:#C76A5A}
+  .card{background:var(--card);border:1px solid var(--hair);border-radius:20px;padding:16px;margin-top:14px}
+  .card h2{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--dim);font-weight:600;margin-bottom:10px}
+  .sounds{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .sound{border:1px solid var(--hair);background:var(--card2);border-radius:14px;padding:10px 12px;text-align:left;cursor:pointer;font:inherit;transition:transform 90ms}
+  .sound:active{transform:scale(.97)}
+  .sound b{display:block;font-size:13px;font-weight:600}
+  .sound span{font-size:11px;color:var(--dim)}
+  .sound.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .sound.on span{color:rgba(237,237,235,.6)}
+  .vol{display:flex;align-items:center;gap:12px}
+  .vol output{font-size:15px;font-weight:700;min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+  input[type=range]{flex:1;accent-color:var(--accent);height:24px}
+  .mute{margin-top:10px;width:100%;border:1px solid var(--hair);background:var(--card2);border-radius:12px;padding:8px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;color:var(--ink)}
+  .note{font-size:11px;color:var(--dim);margin-top:14px;line-height:1.5}
+  .warn{display:none;background:#F6E8E4;border:1px solid rgba(199,106,90,.25);color:#8A4A3C;border-radius:14px;padding:10px 12px;font-size:12px;margin-top:12px}
+  .muted output{color:#C76A5A}
+</style>
+</head>
+<body>
+  <main class="panel">
+    <header>
+      <h1>Sound Lab</h1>
+      <div class="tag">System-wide keyboard sounds</div>
+      <div class="status" id="status"><i></i><span id="statusText">Starting…</span></div>
+    </header>
+
+    <section class="card">
+      <h2>Feel</h2>
+      <div class="sounds" id="sounds" role="group" aria-label="Choose a sound"></div>
+      <button class="mute" id="muteBtn" type="button">Mute</button>
+    </section>
+
+    <section class="card">
+      <h2>Volume</h2>
+      <div class="vol" id="volRow">
+        <input type="range" id="vol" min="0" max="100" value="64" aria-label="Volume" />
+        <output id="volOut">64%</output>
+      </div>
+    </section>
+
+    <div class="warn" id="warn">This window is not connected to the sound engine. If you are seeing this page in a normal browser, that is expected — it runs inside the Sound Lab app.</div>
+
+    <p class="note">Keys are read in memory and forgotten instantly — never logged, stored or sent. No network access. Quitting the app stops all listening.</p>
+  </main>
+<script>
+const SOUNDS=[
+  {id:'smooth', name:'Smooth',    desc:'Silky, even presses'},
+  {id:'tactile',name:'Tactile',   desc:'Clear, soft bump'},
+  {id:'deep',   name:'Deep',      desc:'Full, solid thock'},
+  {id:'crisp',  name:'Crisp',     desc:'Bright, quick snap'},
+  {id:'rainy',  name:'Cocoa Rain',desc:'Rainy gasket thock'},
+];
+const tauri=window.__TAURI__&&window.__TAURI__.core;
+let state={enabled:true,volume:.64,sound:'smooth'};
+let lastAudible=state.volume;
+const $=id=>document.getElementById(id);
+
+function render(){
+  document.querySelectorAll('.sound').forEach(btn=>btn.classList.toggle('on',btn.dataset.id===state.sound));
+  const pct=Math.round(state.volume*100);
+  $('vol').value=pct; $('volOut').textContent=pct+'%';
+  const off=!state.enabled||state.volume<=0.001;
+  $('status').classList.toggle('off',off);
+  $('statusText').textContent=off?'Paused':state.volume<=0.001?'Muted':'Listening everywhere';
+  $('muteBtn').textContent=state.volume>0.001?'Mute':'Unmute';
+  $('volRow').classList.toggle('muted',state.volume<=0.001);
+}
+function build(){
+  const wrap=$('sounds');
+  SOUNDS.forEach(s=>{
+    const b=document.createElement('button');
+    b.type='button';b.className='sound';b.dataset.id=s.id;
+    b.innerHTML='<b></b><span></span>';
+    b.firstChild.textContent=s.name;b.lastChild.textContent=s.desc;
+    b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',async()=>{
+      state.sound=s.id;
+      if(tauri)await tauri.invoke('set_settings',{sound:s.id});
+      if(tauri)await tauri.invoke('preview_sound',{sound:s.id});
+      render();
+    });
+    wrap.appendChild(b);
+  });
+}
+$('vol').addEventListener('input',async e=>{
+  state.volume=e.target.value/100;
+  if(state.volume>0.001)lastAudible=state.volume;
+  if(tauri)await tauri.invoke('set_settings',{volume:state.volume});
+  render();
+});
+$('muteBtn').addEventListener('click',async()=>{
+  state.volume=state.volume>0.001?0:lastAudible;
+  if(tauri)await tauri.invoke('set_settings',{volume:state.volume});
+  render();
+});
+(async()=>{
+  build();
+  if(!tauri){$('warn').style.display='block';$('statusText').textContent='Preview (no engine)';$('status').classList.add('off');render();return}
+  try{state=await tauri.invoke('get_settings');if(state.volume>0.001)lastAudible=state.volume}catch(e){}
+  render();
+})();
+</script>
+</body>
+</html>
