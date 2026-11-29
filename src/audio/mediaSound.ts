@@ -46,7 +46,7 @@ class MediaSound {
 
   /** Reuse only players that already played successfully; otherwise keep the known-good path. */
   private play(url: string, volume: number, rate = 1, preview = false): Promise<void> {
-    const reusable = this.reuseEnabled && url.startsWith('/sounds/');
+    const reusable = this.reuseEnabled && url.startsWith(`${import.meta.env.BASE_URL}sounds/`);
     const voices = reusable ? this.pool.get(url) ?? [] : [];
     let voice = voices.find(v => !v.busy && v.proven && v.audio.readyState >= 3);
     const wasReused = !!voice;

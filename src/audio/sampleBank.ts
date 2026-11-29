@@ -1,7 +1,8 @@
 import type { Role, SoundProfile } from '../data/profiles';
 
 type Bank = 'smooth' | 'tactile' | 'deep' | 'crisp';
-export const DIAL_SAMPLE_PATH = '/sounds/dial/detent.wav';
+const base = import.meta.env.BASE_URL ?? '/';
+export const DIAL_SAMPLE_PATH = `${base}sounds/dial/detent.wav`;
 const assets: Record<Bank, { down: number[]; up: number[] }> = {
   smooth: { down: [1,2,3,4,5,6], up: [1,2,3,4] },
   tactile: { down: [1,2,4,11,14,17], up: [1,4,10,11] },
@@ -20,7 +21,7 @@ export function sampleRateFor(p: SoundProfile, role: Role): number {
   return roleRate[role] * character;
 }
 function url(bank: Bank, down: boolean, number: number) {
-  return `/sounds/${bank}/${down ? 'down' : 'up'}-${String(number).padStart(2,'0')}.wav`;
+  return `${base}sounds/${bank}/${down ? 'down' : 'up'}-${String(number).padStart(2,'0')}.wav`;
 }
 const files = (Object.keys(assets) as Bank[]).flatMap(bank => [
   ...assets[bank].down.map(n => url(bank,true,n)), ...assets[bank].up.map(n => url(bank,false,n)),
